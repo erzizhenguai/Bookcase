@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { books } from '@/lib/books';
+export default async function Reader({params}:{params:Promise<{id:string}>}){const {id}=await params;const book=books.find(item=>item.id===id);if(!book)notFound();return <main className="wrap"><header className="header"><Link href="/" className="brand">Bookcase</Link><span className="muted">{book.level} · {book.minutes} min</span></header><section className="hero" style={{gridTemplateColumns:'1fr',textAlign:'center'}}><div><div className="art" style={{maxWidth:520,margin:'auto'}}>{book.emoji}</div><h1>{book.title}</h1><p>{book.titleZh}</p><p>{book.description}</p><p className="muted">阅读器正在搭建中。下一步将加入逐页阅读、中文翻译切换和英文朗读。</p><Link href="/" className="cta">← Back to bookshelf</Link></div></section></main>}
